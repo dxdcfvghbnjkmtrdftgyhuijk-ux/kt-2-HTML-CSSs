@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КТ №2 — Расширенные CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Шапка сайта с логотипом, меню и переключателем темы -->
+    <header class="site-header" data-theme="light">
+        <nav class="nav" aria-label="Главная навигация">
+            <a class="logo" href="#home">KT<span>2</span></a>
+            <ul class="menu" role="list">
+                <li><a class="menu__link" href="#about">О проекте</a></li>
+                <li><a class="menu__link" href="#features">Возможности</a></li>
+                <li><a class="menu__link" href="#contact">Контакты</a></li>
+            </ul>
+            <button class="theme-toggle" aria-pressed="false" id="themeToggle" type="button">Тема</button>
+        </nav>
+    </header>
+
+    <main id="home" class="container">
+        <!-- Блок-лид: заголовок, подзаголовок и кнопка -->
+        <section id="about" class="section section--lead">
+            <h1 class="title">Расширенные возможности CSS</h1>
+            <p class="subtitle">Селекторы, псевдоклассы, псевдоэлементы, адаптивность.</p>
+            <a class="btn btn--primary" href="#features">Смотреть примеры</a>
+        </section>
+
+        <!-- Примеры возможностей: карточки с пояснениями -->
+        <section id="features" class="section section--grid">
+            <h2 class="section__title">Возможности</h2>
+            <ul class="cards" role="list">
+                <li class="card" data-kind="selectors">
+                    <h3 class="card__title">Селекторы</h3>
+                    <ul class="card__list">
+                        <li>Комбинаторы: потомок, дочерний, соседние</li>
+                        <li>Атрибуты: <code>[href^="#"]</code>, <code>[type="email"]</code></li>
+                        <li>Группировка: <code>:is()</code>, исключение: <code>:not()</code></li>
+                    </ul>
+                </li>
+                <li class="card" data-kind="pseudo-classes">
+                    <h3 class="card__title">Псевдоклассы</h3>
+                    <ol class="card__list card__list--ordered">
+                        <li>:hover, :focus-visible, :focus-within</li>
+                        <li>:first-child, :last-child, :nth-child()</li>
+                        <li>:checked, :disabled, :valid/:invalid</li>
+                    </ol>
+                </li>
+                <li class="card" data-kind="pseudo-elements">
+                    <h3 class="card__title">Псевдоэлементы</h3>
+                    <ul class="card__list">
+                        <li>::before / ::after — декоративные элементы</li>
+                        <li>::marker — маркеры списков</li>
+                        <li>::selection — выделение текста</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Форма: демонстрация валидации и интерактивных состояний -->
+        <section id="contact" class="section section--form">
+            <h2 class="section__title">Обратная связь</h2>
+            <form class="form" novalidate>
+                <div class="form__row">
+                    <label class="form__label" for="name">Имя</label>
+                    <input class="form__input" id="name" name="name" type="text" placeholder="Ваше имя" required>
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="email">Email</label>
+                    <input class="form__input" id="email" name="email" type="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form__row form__row--inline">
+                    <label class="form__checkbox">
+                        <input type="checkbox" name="agree" required>
+                        <span>Согласен с обработкой данных</span>
+                    </label>
+                    <label class="form__radio">
+                        <input type="radio" name="role" value="student" checked>
+                        <span>Студент</span>
+                    </label>
+                    <label class="form__radio">
+                        <input type="radio" name="role" value="teacher">
+                        <span>Преподаватель</span>
+                    </label>
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="message">Сообщение</label>
+                    <textarea class="form__input form__input--area" id="message" name="message" rows="4" placeholder="Ваше сообщение..."></textarea>
+                </div>
+                <div class="form__row form__row--actions">
+                    <button class="btn btn--primary" type="submit">Отправить</button>
+                    <button class="btn btn--ghost" type="reset">Сброс</button>
+                    <label class="btn btn--file">
+                        <input type="file" name="file" accept="image/*">
+                        <span>Загрузить файл</span>
+                    </label>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Подвал со ссылками и копирайтом -->
+    <footer class="site-footer">
+        <p>© 2025 КТ №2. Все права защищены.</p>
+        <ul class="footer-links" role="list">
+            <li><a href="#home">Наверх</a></li>
+            <li><a href="#about">О проекте</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </footer>
+
+    <script>
+    // Переключение темы: добавляем/убираем атрибут data-dark у корня документа
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    toggle?.addEventListener('click', () => {
+        const pressed = toggle.getAttribute('aria-pressed') === 'true';
+        toggle.setAttribute('aria-pressed', String(!pressed));
+        root.toggleAttribute('data-dark');
+    });
+    </script>
+</body>
+</html>
+
+

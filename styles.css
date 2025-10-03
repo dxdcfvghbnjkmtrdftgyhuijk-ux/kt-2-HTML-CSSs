@@ -1,0 +1,156 @@
+/*
+  CSS-переменные и базовый ресет:
+  - Переменные в :root для цветов, радиусов и подсветки фокуса
+  - Общие настройки шрифта/фона/box-sizing
+*/
+:root {
+  --bg: #0b0c10;
+  --bg-elev: #11131a;
+  --text: #e5f0ff;
+  --muted: #a7b0c0;
+  --primary: #5b8cff;
+  --primary-600: #4678ff;
+  --ring: 0 0 0 3px color-mix(in oklab, var(--primary), white 60%);
+  --radius: 12px;
+}
+
+/* Хук для темы: при наличии [data-dark] можно переназначать переменные
+   Пример (раскомментируйте при необходимости):
+   [data-dark] { --bg: #0a0a0a; --text: #eaeaea; }
+*/
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #0b0c10, #0f1320 50%, #0b0c10);
+}
+
+/*
+  Псевдоэлементы документа:
+  - ::selection: цвет выделения текста
+  - ::marker: стиль маркеров списков
+*/
+::selection { background: color-mix(in oklab, var(--primary), white 20%); color: #001027; }
+::marker { color: var(--primary); font-weight: 700; }
+
+/* Шапка и навигация */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(10, 12, 18, 0.7);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; }
+.logo { color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: .5px; }
+.logo span { color: var(--primary); }
+.menu { display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.menu__link {
+  color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 8px;
+}
+.menu__link:is(:hover, :focus-visible) { color: var(--text); background: rgba(255,255,255,.06); outline: none; }
+.theme-toggle { inline-size: 72px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.15); background: transparent; color: var(--text); }
+.theme-toggle:is(:hover, :focus-visible) { box-shadow: var(--ring); border-color: transparent; cursor: pointer; }
+
+/* Базовый лэйаут и типографика */
+.container { inline-size: min(1100px, 92%); margin-inline: auto; padding-block: 32px; }
+.section { padding-block: 48px; }
+.section--lead { display: grid; gap: 16px; place-items: start; padding-block: 72px; }
+.title { font-size: clamp(28px, 4vw, 46px); margin: 0; }
+.subtitle { color: var(--muted); margin: 0; }
+
+.btn { display: inline-grid; place-items: center; height: 44px; padding-inline: 16px; border-radius: 10px; border: 1px solid transparent; text-decoration: none; color: var(--text); }
+.btn--primary { background: var(--primary); box-shadow: 0 6px 24px rgba(91,140,255,.35); }
+.btn--primary:is(:hover, :focus-visible) { background: var(--primary-600); box-shadow: var(--ring); }
+.btn--ghost { background: transparent; border-color: rgba(255,255,255,.18); color: var(--muted); }
+.btn--ghost:is(:hover, :focus-visible) { color: var(--text); box-shadow: var(--ring); border-color: transparent; }
+.btn--file { position: relative; overflow: clip; }
+.btn--file input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.btn--file span { pointer-events: none; }
+
+/* Сетка карточек и декоративные метки через ::before */
+.section--grid .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0; list-style: none; }
+.card {
+  position: relative; padding: 18px; background: var(--bg-elev); border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius);
+}
+.card::before {
+  content: attr(data-kind);
+  position: absolute; top: 10px; right: 10px; font-size: 12px; color: var(--muted);
+  text-transform: capitalize; letter-spacing: .4px;
+}
+.card__title { margin-block: 4px 10px; font-size: 20px; }
+.card__list { margin: 0; padding-left: 18px; color: var(--muted); }
+.card__list--ordered { padding-left: 20px; }
+
+/* Демонстрация комбинаторов и атрибутных селекторов */
+.section--grid :is(.card) > .card__list li + li { margin-top: 6px; }
+/* Пример атрибутного селектора + :not(): стили для якорных ссылок меню
+   .menu a[href^="#"]:not(.logo) { text-decoration-thickness: 2px; }
+*/
+
+/* Формы: сетка, интерактивные состояния и валидация */
+.form { display: grid; gap: 14px; }
+.form__row { display: grid; gap: 6px; }
+.form__row--inline { grid-auto-flow: column; align-items: center; gap: 16px; }
+.form__row--actions { display: flex; gap: 10px; align-items: center; }
+.form__label { color: var(--muted); }
+.form__input {
+  background: #0d1117; color: var(--text); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px; padding: 10px 12px; outline: none; transition: box-shadow .15s ease;
+}
+.form__input:is(:hover, :focus, :focus-visible) { border-color: transparent; box-shadow: var(--ring); }
+.form__input:invalid { border-color: #ff6b6b; }
+.form__input:valid { border-color: #2ecc71; }
+.form__input--area { resize: vertical; min-height: 120px; }
+
+/* Кастомные чекбокс и радио через скрытый input и ::before */
+.form__checkbox, .form__radio { display: inline-flex; align-items: center; gap: 8px; user-select: none; }
+.form__checkbox input[type="checkbox"], .form__radio input[type="radio"] { inline-size: 1px; block-size: 1px; opacity: 0; position: absolute; }
+.form__checkbox span, .form__radio span { position: relative; padding-left: 28px; }
+.form__checkbox span::before, .form__radio span::before {
+  content: ""; position: absolute; left: 0; top: 50%; translate: 0 -50%; inline-size: 18px; block-size: 18px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,.25); background: #0d1117;
+}
+.form__radio span::before { border-radius: 50%; }
+.form__checkbox input:checked + span::before { background: var(--primary); box-shadow: inset 0 0 0 4px #0d1117; }
+.form__radio input:checked + span::before { background: var(--primary); box-shadow: inset 0 0 0 5px #0d1117; }
+.form__checkbox input:disabled + span, .form__radio input:disabled + span { color: #6b7280; }
+
+/* Кастомизация кнопки выбора файла */
+input[type="file"]::file-selector-button {
+  border: none; background: var(--primary); color: white; padding: 8px 10px; margin-right: 8px; border-radius: 8px; cursor: pointer;
+}
+input[type="file"]:is(:hover, :focus-visible)::file-selector-button { background: var(--primary-600); }
+
+/* Подвал */
+.site-footer { padding: 20px; display: grid; gap: 8px; place-items: center; color: var(--muted); border-top: 1px solid rgba(255,255,255,.06); }
+.footer-links { display: flex; gap: 16px; list-style: none; padding: 0; margin: 0; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:is(:hover, :focus-visible) { color: var(--text); }
+
+/* Адаптивность: перестройка сеток и меню */
+@media (max-width: 900px) {
+  .section--grid .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .nav { flex-wrap: wrap; }
+  .menu { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; }
+  .section--grid .cards { grid-template-columns: 1fr ; }
+  .form__row--inline { grid-auto-flow: row; justify-items: start; }
+}
+
+/* Примеры структурных псевдоклассов: первый/последний/n-й элемент */
+.cards .card:first-child { outline: 1px dashed rgba(255,255,255,.12); }
+.cards .card:last-child { outline: 1px dashed rgba(255,255,255,.12); }
+.cards .card:nth-child(2) { transform: translateY(-2px); }
+
+/* Подсветка строки формы, когда фокус внутри */
+.form__row:focus-within { outline: 2px solid rgba(91,140,255,.35); border-radius: 10px; outline-offset: 2px; }
+
+/* Упрощение специфичности через :where */
+.section :where(h2, .section__title) { margin-block: 0 16px; }
+
+
